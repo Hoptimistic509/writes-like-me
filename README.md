@@ -1,56 +1,52 @@
 # writes-like-me
 
-This is how I get AI to (mostly) sound like me when it drafts my emails and Slack messages.
-
-I'm Cody. I run a small software company. My agents draft most of what I send, and I read every draft before it goes out. I still edit most of them, and most of those edits take 30 seconds to 2 minutes. This repo is how I got there.
-
-I built it for Claude Code. The ideas work with any agent that can read files and follow rules.
-
-## How it works
-
-It is a loop with five steps. Each time around, the drafts get closer to what I would have written.
+How I get AI to (mostly) sound like me.
 
 <img src="docs/how-i-get-ai-to-sound-like-me.webp" alt="A hand-drawn loop of five steps: 1. I feed it my real writing. 2. Rules, not vibes. 3. It drafts. 4. I edit, then send. 5. It compares and learns. A line from step 5 back to step 2 reads: same edit twice = new rule." width="480">
 
-1. **I feed it my real writing.** Emails I typed myself, blog posts and my text messages. Meeting transcripts help less, because I don't talk the way I write. This is my phrase bank.
-2. **I give it rules, not vibes.** "Sound like me" is a vibe. "You can't use a phrase I haven't typed myself" is a rule. The agent follows rules well, so I gave it more of them.
-3. **I ban the slop by name.** I keep a list of the phrases AI overuses. A script checks every draft against that list before I see it.
-4. **It only drafts.** The agent stages a draft. I read it, fix it and send it myself.
-5. **I tell it what I sent.** I say "sent," and the agent compares its draft to the message that went out. Each edit I made gets written down. When I make the same kind of edit twice, it becomes a standing rule.
+I give it access to as many examples of my voice as I can - meeting transcripts work but aren't as good as emails I've written myself, blogs, or (and most people skip this one) my imessages!
 
-My email skill has 28 standing rules so far. Every one came from my own edits.
+Instead of loose and open ended instructions like "I want you to read all this and make sure you sound like me" I give GATE (or "hook") instructions where I say: "You are not allowed to use a phrase that I haven't typed myself from this bank before submitting" and then I also have a "gotcha" section of "these are all the AI sloppy phrases you are never allowed to say".
 
-## What is in here
+The program (yeah I know hard to believe AI is just a program sometimes) is very good at following RULES instead of "vibes". So I give it more rules.
 
-Each folder is one part of the loop. Start with `skills/cody`, because the other skills call it.
+I'll admit: I'm still only letting it get to 95% of the way there. I still have my agents post things as draft only, and then I go in manually review, edit if necessary (probably still editing 85% of what's drafted... but a 30s - 2 min edit most the time).
+
+AND THEN. Biggest part: I go back and tell my agent(s) that did the writing that I've sent whatever they've drafted.
+
+Who then are trained to compare their draft to what I actually sent, and make rules based on the edits (i.e., if I make the same type of edit twice, it becomes a standing rule).
+
+My email agent has 28 of those standing rules so far.
+
+## What's in here
+
+I built this for Claude Code.
 
 | Folder | What it is |
 |---|---|
-| `skills/cody` | The voice pass. It rewrites any draft using the rules in `standards`. |
-| `skills/email` | Drafts email into Gmail Drafts, checks it, and learns from what I send. |
+| `skills/cody` | The voice pass. It rewrites a draft using the rules in `standards`. The other skills call it. |
+| `skills/email` | Drafts an email into Gmail Drafts, checks it, and learns from what I sent. |
 | `skills/slacksend` | Does the same for Slack messages. |
 | `skills/slackrecap` | Writes a meeting recap for a Slack channel. |
-| `standards` | The rules themselves: how I write, what I never say, and what to write instead. |
-| `voice-corpus` | How to build your own phrase bank. Mine stays private, because it is my real messages. |
+| `standards` | The rules: how I write, the phrases I never say, and what to write in their place. |
+| `voice-corpus` | How I built my phrase bank. The bank itself is my real messages, so I kept it private. |
 | `tools/mail` | A small Gmail tool that searches, reads and stages drafts. |
-| `hooks` | Checks that stop a banned phrase or an unapproved Slack message from going out. |
+| `hooks` | The gates. They stop a banned phrase or an unapproved Slack message before it goes out. |
 
-The two `references/voice-lessons.md` files are where I would start reading. They are the rules my agents wrote from my edits, with the names taken out.
+The two `references/voice-lessons.md` files are the rules my agents made from my edits.
 
 ## If you want to try it
 
-These files describe my voice, so they are a worked example. Here is what I would swap out to make a copy sound like someone else.
+Everything in here is tuned to my voice. These are the parts I'd swap to make it sound like someone else.
 
-1. **Where the skills go.** The `skills` folders sit in `~/.claude/skills`.
-2. **Where the rules go.** `standards` and `voice-corpus` sit in the folder where I keep my notes. `KNOWLEDGE_BASE` points at that folder.
-3. **The phrase bank.** Mine is my real messages, so it stays private. `voice-corpus/README.md` shows how I built it.
-4. **The voice specs.** `standards/voice-spec.md` and `standards/voice-conversational-spec.md` describe how I write. The layout carries over. The habits are mine.
-5. **The lessons.** Both `voice-lessons.md` files hold my edits. A fresh copy starts with the headings and nothing under them, and the agent fills them in.
-6. **The private folder.** `PRIVATE_NOTES` points at a folder that never leaves my computer. The draft and sent pairs are saved there.
-7. **The mail tool.** `tools/mail` runs on my own Gmail login. Its README has the steps.
+1. The `skills` folders go in `~/.claude/skills`.
+2. `standards` and `voice-corpus` go in the folder where I keep my notes. `KNOWLEDGE_BASE` points at that folder.
+3. The phrase bank. `voice-corpus/README.md` shows how I built mine.
+4. `standards/voice-spec.md` and `standards/voice-conversational-spec.md` describe how I write.
+5. Both `voice-lessons.md` files hold my edits. A fresh copy keeps the headings and starts empty.
+6. `PRIVATE_NOTES` points at a folder that stays on my computer. Each draft is saved there next to what I sent.
+7. `tools/mail` runs on my own Gmail login. Its README has the steps.
 
-After that the loop is the same as mine: ask for an email, edit the draft, send it, and say "sent."
+## Names
 
-## Names and details
-
-I took out company names, client names and people's names before publishing. Where you see `[your-company]` or "a client," a real name used to be there. The dates and the lessons are real.
+I took out company names, client names and people's names before posting this. Where you see `[your-company]` or "a client," a real name used to be there.
