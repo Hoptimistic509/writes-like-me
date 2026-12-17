@@ -10,6 +10,8 @@ I built it for Claude Code. The ideas work with any agent that can read files an
 
 It is a loop with five steps. Each time around, the drafts get closer to what I would have written.
 
+<img src="docs/how-i-get-ai-to-sound-like-me.webp" alt="A hand-drawn loop of five steps: 1. I feed it my real writing. 2. Rules, not vibes. 3. It drafts. 4. I edit, then send. 5. It compares and learns. A line from step 5 back to step 2 reads: same edit twice = new rule." width="480">
+
 1. **I feed it my real writing.** Emails I typed myself, blog posts and my text messages. Meeting transcripts help less, because I don't talk the way I write. This is my phrase bank.
 2. **I give it rules, not vibes.** "Sound like me" is a vibe. "You can't use a phrase I haven't typed myself" is a rule. The agent follows rules well, so I gave it more of them.
 3. **I ban the slop by name.** I keep a list of the phrases AI overuses. A script checks every draft against that list before I see it.
